@@ -34,7 +34,7 @@ public class Main {
                     pedidos.totalPedido();
                     break;
                 case 4:
-                    //pedidos.realizarPago();
+                    pedidos.realizarPago(scanner);
                     break;
                 case 5:
                     System.out.println("Gracias por usar el sistema. ¡Hasta luego!");
