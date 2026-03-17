@@ -1,5 +1,9 @@
 package org.example;
 
+import org.example.interfaces.PayPal;
+import org.example.interfaces.Tarjeta;
+import org.example.interfaces.Transferencia;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -7,22 +11,6 @@ import java.util.Scanner;
 public class Pedido {
 
     List<Producto> productos = new ArrayList<>();
-
-    public Pedido() {
-        Producto p1 = new Producto("Manzana", 2.5);
-        Producto p2 = new Producto("Naranjas", 1.6);
-        Producto p3 = new Producto("Sandía", 3.2);
-
-        productos.add(p1);
-        productos.add(p2);
-        productos.add(p3);
-    }
-
-    public void mostrarProductos() {
-        for (Producto p : productos) {
-            p.mostrarProducto();
-        }
-    }
 
     public void anadirProducto(Scanner scanner) {
 
@@ -39,15 +27,54 @@ public class Pedido {
 
     }
 
-    public void totalPedido() {
+    public void mostrarProductos() {
+        for (Producto p : productos) {
+            p.mostrarProducto();
+        }
+    }
+
+    public double totalPedido() {
 
         double total = productos.stream()
                 .mapToDouble(Producto::getPrecio)
                 .sum();
 
-        total = Math.round(total * 100.0) / 100.0;
+        return Math.round(total * 100.0) / 100.0;
+
+    }
+
+    public void mostrarTotalPedido() {
+
+        double total = totalPedido();
 
         System.out.println("El precio total del pedido es de: " + total);
+
+    }
+
+    public void realizarPago(Scanner scanner) throws TotalInvalidoException {
+
+        double total = totalPedido();
+
+        if (total == 0) {
+            throw new TotalInvalidoException("El total del pedido es 0.");
+        }
+
+        System.out.println("\n=== Realizar Pago ===");
+        System.out.println("1. Tarjeta");
+        System.out.println("2. PayPal");
+        System.out.println("3. Transferencia");
+        int opcion = scanner.nextInt();
+        scanner.nextLine();
+
+        if (opcion == 1) {
+            new Tarjeta().procesarPago(total);
+        } else if (opcion == 2) {
+            new PayPal().procesarPago(total);
+        } else if (opcion == 3) {
+            new Transferencia().procesarPago(total);
+        } else {
+            System.out.println("Opción no válida, inténtelo de nuevo.");
+        }
 
     }
 }

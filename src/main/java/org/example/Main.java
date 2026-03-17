@@ -12,8 +12,8 @@ public class Main {
 
         do {
             System.out.println("\n=== Sistema de Gestión de Pedido ===");
-            System.out.println("1. Mostrar todos los productos");
-            System.out.println("2. Añadir nuevo producto");
+            System.out.println("1. Añadir nuevo producto");
+            System.out.println("2. Mostrar todos los productos");
             System.out.println("3. Precio total del pedido");
             System.out.println("4. Realizar pago");
             System.out.println("5. Salir");
@@ -24,17 +24,20 @@ public class Main {
 
             switch (opcion) {
                 case 1:
-                    pedidos.mostrarProductos();
-                    break;
-                case 2:
                     pedidos.anadirProducto(scanner);
                     break;
-
+                case 2:
+                    pedidos.mostrarProductos();
+                    break;
                 case 3:
-                    pedidos.totalPedido();
+                    pedidos.mostrarTotalPedido();
                     break;
                 case 4:
-                    pedidos.realizarPago(scanner);
+                    try {
+                        pedidos.realizarPago(scanner);
+                    } catch (TotalInvalidoException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
                     break;
                 case 5:
                     System.out.println("Gracias por usar el sistema. ¡Hasta luego!");
