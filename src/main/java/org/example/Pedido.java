@@ -70,6 +70,15 @@ public class Pedido {
             throw new TotalInvalidoException("El total del pedido es 0.");
         }
 
+        int opcion;
+
+        opcion = mostrarMenuPago(scanner);
+        ejecutarPago(opcion, total);
+
+    }
+
+    private int mostrarMenuPago(Scanner scanner) {
+
         System.out.println("\n=== Realizar Pago ===");
         System.out.println("1. Tarjeta");
         System.out.println("2. PayPal");
@@ -77,6 +86,11 @@ public class Pedido {
         int opcion = scanner.nextInt();
         scanner.nextLine();
 
+        return opcion;
+
+    }
+
+    private void ejecutarPago(int opcion, double total) {
         if (opcion == 1) {
             new Tarjeta().procesarPago(total);
         } else if (opcion == 2) {
@@ -86,6 +100,6 @@ public class Pedido {
         } else {
             System.out.println("Opción no válida, inténtelo de nuevo.");
         }
-
     }
+
 }
