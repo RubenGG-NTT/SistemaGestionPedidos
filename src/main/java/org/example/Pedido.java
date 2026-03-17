@@ -20,16 +20,27 @@ public class Pedido {
         System.out.println("Introduce el precio del producto: ");
         double precio = Double.parseDouble(scanner.nextLine());
 
-        Producto nuevoProducto = new Producto(nombre, precio);
-        productos.add(nuevoProducto);
+        try {
 
-        System.out.println("Producto añadido correctamente.");
+            Producto nuevoProducto = new Producto(nombre, precio);
+            productos.add(nuevoProducto);
+            System.out.println("Producto añadido correctamente.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
 
     }
 
     public void mostrarProductos() {
-        for (Producto p : productos) {
-            p.mostrarProducto();
+
+        if (productos.isEmpty()) {
+            System.out.println("No hay productos a mostrar");
+        } else {
+            System.out.println("\n=== Lista de Productos ===");
+            for (Producto p : productos) {
+                p.mostrarProducto();
+            }
         }
     }
 

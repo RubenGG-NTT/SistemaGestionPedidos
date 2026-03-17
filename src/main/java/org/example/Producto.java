@@ -10,6 +10,9 @@ public class Producto {
     private double precio;
 
     public Producto(String nombre, double precio) {
+        if (precio < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo.");
+        }
         this.id = contador++;
         this.nombre = nombre;
         this.precio = precio;
@@ -17,16 +20,7 @@ public class Producto {
 
     public void mostrarProducto () {
 
-        try {
-            if (precio < 0) {
-                throw new IllegalArgumentException("El precio no puede ser negativo. Producto id: " + id);
-            }
-
-            System.out.println("Id: " + id + " - Nombre: " + nombre + " - Precio: " + precio + "€");
-
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        System.out.println("Id: " + id + " - Nombre: " + nombre + " - Precio: " + precio + "€");
 
     }
 
@@ -59,6 +53,10 @@ public class Producto {
     }
 
     public void setPrecio(double precio) {
+        if (precio < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo. Producto id: " + id);
+        }
+
         this.precio = precio;
     }
 }
