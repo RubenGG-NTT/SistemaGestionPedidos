@@ -1,8 +1,10 @@
 package org.example;
 
-import org.example.interfaces.PayPal;
-import org.example.interfaces.Tarjeta;
-import org.example.interfaces.Transferencia;
+import org.example.domain.Producto;
+import org.example.domain.exception.TotalInvalidoException;
+import org.example.infrastructure.PayPal;
+import org.example.infrastructure.Tarjeta;
+import org.example.infrastructure.Transferencia;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,4 @@
-package org.example;
-
-import java.io.IOException;
+package org.example.domain;
 
 public class Producto {
 

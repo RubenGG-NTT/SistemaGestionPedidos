@@ -1,6 +1,8 @@
-package org.example.interfaces;
+package org.example.infrastructure;
 
-public class PayPal  implements MetodoPago{
+import org.example.domain.interfaces.MetodoPago;
+
+public class PayPal  implements MetodoPago {
 
     @Override
     public boolean procesarPago(double cantidad) {

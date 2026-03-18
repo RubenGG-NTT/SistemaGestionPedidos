@@ -1,6 +1,8 @@
-package org.example.interfaces;
+package org.example.infrastructure;
 
-public class Transferencia implements MetodoPago{
+import org.example.domain.interfaces.MetodoPago;
+
+public class Transferencia implements MetodoPago {
 
     @Override
     public boolean procesarPago(double cantidad) {

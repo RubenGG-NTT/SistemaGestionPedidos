@@ -1,4 +1,7 @@
-package org.example;
+package org.example.adapter;
+
+import org.example.Pedido;
+import org.example.domain.exception.TotalInvalidoException;
 
 import java.util.Scanner;
 
